@@ -130,7 +130,7 @@ button.btn-primary{background:var(--jersey)}
 .lb .next{right:1rem;top:50%;transform:translateY(-50%)}
 .lb .count{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);left:0;right:0;text-align:center;color:#a9bbd0;font-size:.95rem}
 @media (max-width:600px){.lb .prev,.lb .next{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + .5rem);transform:none}.lb .count{bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem)}}
-@media (max-width:1060px){.menu-toggle{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:64px;background:var(--deep);flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}nav ul.open{display:flex}nav li a{display:block;padding:.6rem 0}}
+@media (max-width:1180px){.menu-toggle{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:64px;background:var(--deep);flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}nav ul.open{display:flex}nav li a{display:block;padding:.6rem 0}}
 .coaches li.head{display:flex;align-items:center;gap:1rem}
 .coaches li.head .who{font-size:1.65rem}
 .coaches .coach-photo{width:70px;height:70px;flex-shrink:0;border-radius:50%;object-fit:cover;border:3px solid var(--lime);background:#fff}
@@ -169,10 +169,14 @@ button.btn-primary{background:var(--jersey)}
 .social a:hover img{transform:translateY(-2px)}
 .social.big img{width:40px;height:40px;border-radius:9px}
 @media (prefers-reduced-motion: reduce){.social img{transition:none}}
-.roster li{padding:0 0 .9rem}
-.roster li>span{padding:0 1rem}
-.roster .hs{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-bottom:.8rem;background:#000}
-.roster .num{padding-top:0}
+.roster{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.roster li{display:grid;grid-template-columns:70px 1fr;column-gap:.9rem;align-items:center;align-content:center;padding:.9rem 1rem 1.1rem;font-size:1.3rem}
+.roster .hs{grid-row:1 / span 3;width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--lime);background:#000}
+.roster .num{margin-bottom:.15rem}
+.roster .pos{margin-top:.25rem}
+.lineup-photo{display:block;width:100%;height:auto;border-radius:8px;border:2px solid var(--line);box-shadow:8px 8px 0 var(--lime)}
+.brand,nav a{white-space:nowrap}
+@media (min-width:1181px){nav ul{gap:1.1rem}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -190,6 +194,7 @@ button.btn-primary{background:var(--jersey)}
         <li><a href="/#teams">Teams</a></li>
         <li><a href="/gallery/">Gallery</a></li>
         <li><a href="/openings/">Openings</a></li>
+        <li><a href="/trainers/">Trainers</a></li>
         <li><a href="/events/">Events</a></li>
         <li><a href="/gear/">Uniforms &amp; Gear</a></li>
         <li><a href="/donate/">Donate</a></li>
@@ -229,24 +234,30 @@ button.btn-primary{background:var(--jersey)}
       <h2>Roster</h2>
       <p class="pos-key">P pitcher · C catcher · 1B/2B/3B first, second, third base · MI middle infield · OF outfield · UTIL utility</p>
       <ul class="roster">
-        <li><img class="hs" src="players/korey.webp" alt="Korey J" width="360" height="360" loading="lazy"><span class="num">#1</span><span class="pname">Korey J</span><span class="pos">3B · 1B · P</span></li>
-        <li><img class="hs" src="players/kashten.webp" alt="Kashten M" width="360" height="360" loading="lazy"><span class="num">#4</span><span class="pname">Kashten M</span><span class="pos">MI · OF</span></li>
-        <li><img class="hs" src="players/houston.webp" alt="Houston S" width="360" height="360" loading="lazy"><span class="num">#5</span><span class="pname">Houston S</span><span class="pos">OF · 1B</span></li>
-        <li><img class="hs" src="players/mason.webp" alt="Mason L" width="360" height="360" loading="lazy"><span class="num">#8</span><span class="pname">Mason L</span><span class="pos">P · UTIL</span></li>
-        <li><img class="hs" src="players/levi.webp" alt="Levi W" width="360" height="360" loading="lazy"><span class="num">#9</span><span class="pname">Levi W</span><span class="pos">OF · 2B</span></li>
-        <li><img class="hs" src="players/carter.webp" alt="Carter T" width="360" height="360" loading="lazy"><span class="num">#10</span><span class="pname">Carter T</span><span class="pos">C · 1B · P</span></li>
-        <li><img class="hs" src="players/lucas.webp" alt="Lucas B" width="360" height="360" loading="lazy"><span class="num">#11</span><span class="pname">Lucas B</span><span class="pos">UTIL · C · P</span></li>
-        <li><img class="hs" src="players/karson.webp" alt="Karson L" width="360" height="360" loading="lazy"><span class="num">#12</span><span class="pname">Karson L</span><span class="pos">MI · OF · P</span></li>
-        <li><img class="hs" src="players/kendrick.webp" alt="Kendrick W" width="360" height="360" loading="lazy"><span class="num">#20</span><span class="pname">Kendrick W</span><span class="pos">MI · P · C</span></li>
-        <li><img class="hs" src="players/jordan.webp" alt="Jordan G" width="360" height="360" loading="lazy"><span class="num">#22</span><span class="pname">Jordan G</span><span class="pos">MI</span></li>
-        <li><img class="hs" src="players/zachary.webp" alt="Zachary M" width="360" height="360" loading="lazy"><span class="num">#28</span><span class="pname">Zachary M</span><span class="pos">OF · C</span></li>
-        <li><img class="hs" src="players/dearis.webp" alt="DeAris W" width="360" height="360" loading="lazy"><span class="num">#30</span><span class="pname">DeAris W</span><span class="pos">C · OF</span></li>
-        <li><img class="hs" src="players/derek.webp" alt="Derek W" width="360" height="360" loading="lazy"><span class="num">#92</span><span class="pname">Derek W</span><span class="pos">1B · 3B · P</span></li>
+        <li><img class="hs" src="players/korey.webp" alt="Korey J" width="200" height="200" loading="lazy"><span class="num">#1</span><span class="pname">Korey J</span><span class="pos">3B · 1B · P</span></li>
+        <li><img class="hs" src="players/kashten.webp" alt="Kashten M" width="200" height="200" loading="lazy"><span class="num">#4</span><span class="pname">Kashten M</span><span class="pos">MI · OF</span></li>
+        <li><img class="hs" src="players/houston.webp" alt="Houston S" width="200" height="200" loading="lazy"><span class="num">#5</span><span class="pname">Houston S</span><span class="pos">OF · 1B</span></li>
+        <li><img class="hs" src="players/mason.webp" alt="Mason L" width="200" height="200" loading="lazy"><span class="num">#8</span><span class="pname">Mason L</span><span class="pos">P · UTIL</span></li>
+        <li><img class="hs" src="players/levi.webp" alt="Levi W" width="200" height="200" loading="lazy"><span class="num">#9</span><span class="pname">Levi W</span><span class="pos">OF · 2B</span></li>
+        <li><img class="hs" src="players/carter.webp" alt="Carter T" width="200" height="200" loading="lazy"><span class="num">#10</span><span class="pname">Carter T</span><span class="pos">C · 1B · P</span></li>
+        <li><img class="hs" src="players/lucas.webp" alt="Lucas B" width="200" height="200" loading="lazy"><span class="num">#11</span><span class="pname">Lucas B</span><span class="pos">UTIL · C · P</span></li>
+        <li><img class="hs" src="players/karson.webp" alt="Karson L" width="200" height="200" loading="lazy"><span class="num">#12</span><span class="pname">Karson L</span><span class="pos">MI · OF · P</span></li>
+        <li><img class="hs" src="players/kendrick.webp" alt="Kendrick W" width="200" height="200" loading="lazy"><span class="num">#20</span><span class="pname">Kendrick W</span><span class="pos">MI · P · C</span></li>
+        <li><img class="hs" src="players/jordan.webp" alt="Jordan G" width="200" height="200" loading="lazy"><span class="num">#22</span><span class="pname">Jordan G</span><span class="pos">MI</span></li>
+        <li><img class="hs" src="players/zachary.webp" alt="Zachary M" width="200" height="200" loading="lazy"><span class="num">#28</span><span class="pname">Zachary M</span><span class="pos">OF · C</span></li>
+        <li><img class="hs" src="players/dearis.webp" alt="DeAris W" width="200" height="200" loading="lazy"><span class="num">#30</span><span class="pname">DeAris W</span><span class="pos">C · OF</span></li>
+        <li><img class="hs" src="players/derek.webp" alt="Derek W" width="200" height="200" loading="lazy"><span class="num">#92</span><span class="pname">Derek W</span><span class="pos">1B · 3B · P</span></li>
       </ul>
     </div>
   </section>
 
 
+
+  <section class="block" id="team-lineup" style="padding-top:0;border-bottom:0">
+    <div class="wrap">
+      <img class="lineup-photo" src="photos/team-2027-lineup.webp" alt="The 2027 Midwest Sharks 9U players and coaches lined up with arms crossed" width="2000" height="1125" loading="lazy">
+    </div>
+  </section>
 
   <section class="block" id="league" style="padding-top:0;border-bottom:0">
     <div class="wrap">
@@ -267,6 +278,7 @@ button.btn-primary{background:var(--jersey)}
       <h2>Team photos</h2>
       <div class="gallery mini" id="gallery">
         <button type="button" data-full="photos/team-2027.webp" aria-label="Open photo: The 2027 Midwest Sharks 9U team and coaches"><img src="photos/team-2027-sm.webp" alt="The 2027 Midwest Sharks 9U team and coaches" loading="lazy"></button>
+        <button type="button" data-full="photos/team-2027-lineup.webp" aria-label="Open photo: The 2027 Midwest Sharks 9U players and coaches lined up"><img src="photos/team-2027-lineup-sm.webp" alt="The 2027 Midwest Sharks 9U players and coaches lined up" loading="lazy"></button>
         <button type="button" data-full="photos/championship-rings.webp" aria-label="Open photo: The 9U Sharks and their coaches showing off their championship rings"><img src="photos/championship-rings-sm.webp" alt="The 9U Sharks and their coaches showing off their championship rings" width="600" height="436" loading="lazy"></button>
         <button type="button" data-full="photos/mws-home-plate.webp" aria-label="Open photo: The 9U Sharks in white MWS jerseys posing at home plate at sunset"><img src="photos/mws-home-plate-sm.webp" alt="The 9U Sharks in white MWS jerseys posing at home plate at sunset" width="600" height="445" loading="lazy"></button>
         <button type="button" data-full="photos/gmb-finalist.webp" aria-label="Open photo: The 9U Sharks holding their GMB tournament finalist banner with their coaches"><img src="photos/gmb-finalist-sm.webp" alt="The 9U Sharks holding their GMB tournament finalist banner with their coaches" width="600" height="447" loading="lazy"></button>

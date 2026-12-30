@@ -130,7 +130,7 @@ table.ages td.empty{color:var(--line)}
 .coach-cta .btn-line:hover{background:var(--lime);border-color:var(--lime);color:var(--navy)}
 @media (max-width:760px){.coach-cta{grid-template-columns:1fr;padding:1.6rem 1.4rem}}
 .team-card.open a.badge:hover{background:#fff;border-color:#fff;color:var(--navy)}
-@media (max-width:1060px){.menu-toggle{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:64px;background:var(--deep);flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}nav ul.open{display:flex}nav li a{display:block;padding:.6rem 0}}
+@media (max-width:1180px){.menu-toggle{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:64px;background:var(--deep);flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}nav ul.open{display:flex}nav li a{display:block;padding:.6rem 0}}
 
 /* ===== Modern colored buttons (matches the "Learn More" style) ===== */
 .btn-primary,.btn.primary,.jump a.jump-primary,.lineup .team-link,.team-page-link,.gc-follow{
@@ -151,6 +151,8 @@ table.ages td.empty{color:var(--line)}
 .social a:hover img{transform:translateY(-2px)}
 .social.big img{width:40px;height:40px;border-radius:9px}
 @media (prefers-reduced-motion: reduce){.social img{transition:none}}
+.brand,nav a{white-space:nowrap}
+@media (min-width:1181px){nav ul{gap:1.1rem}}
 </style>
 </head>
 <body>
@@ -167,6 +169,7 @@ table.ages td.empty{color:var(--line)}
         <li><a href="/#teams">Teams</a></li>
         <li><a href="/gallery/">Gallery</a></li>
         <li><a href="/openings/" aria-current="page">Openings</a></li>
+        <li><a href="/trainers/">Trainers</a></li>
         <li><a href="/events/">Events</a></li>
         <li><a href="/gear/">Uniforms &amp; Gear</a></li>
         <li><a href="/donate/">Donate</a></li>
