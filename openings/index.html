@@ -197,13 +197,13 @@ table.ages td.empty{color:var(--line)}
     <div class="wrap">
       <h2>2027 teams</h2>
       <p class="lead">Teams are listed by age group, youngest to oldest. Teams with open roster spots are highlighted in green. Fill out the Player Inquiry Form and a coach will reach out to set up a time for your player to practice or try out with the team.</p>
-      <p class="status-note">Last updated November 2026. Spots fill quickly, so reach out to confirm. If your player’s team is full, fill out the form anyway and we’ll let you know when a spot opens.</p>
+      <p class="status-note">Last updated December 2026. Right now our only opening is on the 13U team, which is looking for pitchers. Spots fill quickly, so reach out to confirm. If your player’s team is full, fill out the form anyway and we’ll let you know when a spot opens.</p>
       <ul class="team-grid">
-        <li class="team-card open">
+        <li class="team-card">
           <span class="age">T-Ball</span>
           <span class="name">Midwest Sharks T-Ball</span>
           <span class="coach">Head coach: Coach Baranovic</span>
-          <a class="badge" href="https://docs.google.com/forms/d/1YDR2mKbftRF-oV8qcJxj4oxnRXw0gxy0ZL4y8qtguT0/viewform" target="_blank" rel="noopener" title="Fill out the Player Inquiry Form">1–2 openings →</a>
+          <span class="badge">No openings right now</span>
         </li>
         <li class="team-card">
           <span class="age">7U</span>
@@ -211,11 +211,11 @@ table.ages td.empty{color:var(--line)}
           <span class="coach">Head coach: Coach Carter</span>
           <span class="badge">No openings right now</span>
         </li>
-        <li class="team-card open">
+        <li class="team-card">
           <span class="age">8U</span>
           <span class="name">Midwest Sharks 8U</span>
           <span class="coach">Head coach: Coach Henderson</span>
-          <a class="badge" href="https://docs.google.com/forms/d/1YDR2mKbftRF-oV8qcJxj4oxnRXw0gxy0ZL4y8qtguT0/viewform" target="_blank" rel="noopener" title="Fill out the Player Inquiry Form">1–2 openings →</a>
+          <span class="badge">No openings right now</span>
         </li>
         <li class="team-card">
           <span class="age">9U</span>
@@ -230,11 +230,11 @@ table.ages td.empty{color:var(--line)}
           <span class="coach">Head coach: Coach Murphy</span>
           <span class="badge">No openings right now</span>
         </li>
-        <li class="team-card">
+        <li class="team-card open">
           <span class="age">13U</span>
           <span class="name">Midwest Sharks 13U</span>
           <span class="coach">Head coach: Coach Hamilton</span>
-          <span class="badge">No openings right now</span>
+          <a class="badge" href="https://docs.google.com/forms/d/1YDR2mKbftRF-oV8qcJxj4oxnRXw0gxy0ZL4y8qtguT0/viewform" target="_blank" rel="noopener" title="Fill out the Player Inquiry Form">Looking for pitchers →</a>
         </li>
         <li class="team-card">
           <span class="age">15U</span>
@@ -297,7 +297,7 @@ table.ages td.empty{color:var(--line)}
   document.getElementById('yr').textContent = new Date().getFullYear();
   const t=document.querySelector('.menu-toggle'),m=document.getElementById('menu');
   t.addEventListener('click',()=>{const o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)});
-  const teams={'15U':'1','13U':'1','10U':'1','9U':'1','8U':'open','7U Machine Pitch':'1','T-Ball':'open'};
+  const teams={'15U':'1','13U':'open','10U':'1','9U':'1','8U':'1','7U Machine Pitch':'1','T-Ball':'1'};
   function group(season,d){
     const y=d.getFullYear(), afterCut=(d.getMonth()>3); // May (4) or later
     const start=afterCut?y:y-1, n=season-start-1;
@@ -314,7 +314,7 @@ table.ages td.empty{color:var(--line)}
     let msg='<strong>'+out.g+'</strong> for the '+s+' season.';
     if(s===2027){
       const st=teams[out.g];
-      if(st==='open') msg+=' Good news: this team has <b>1–2 openings</b> right now. <a href="https://docs.google.com/forms/d/1YDR2mKbftRF-oV8qcJxj4oxnRXw0gxy0ZL4y8qtguT0/viewform" target="_blank" rel="noopener">Fill out the Player Inquiry Form</a>.';
+      if(st==='open') msg+=' Good news: this team is <b>looking for pitchers</b> right now. <a href="https://docs.google.com/forms/d/1YDR2mKbftRF-oV8qcJxj4oxnRXw0gxy0ZL4y8qtguT0/viewform" target="_blank" rel="noopener">Fill out the Player Inquiry Form</a>.';
       else if(st) msg+=' This team has no openings right now, but <a href="https://docs.google.com/forms/d/1YDR2mKbftRF-oV8qcJxj4oxnRXw0gxy0ZL4y8qtguT0/viewform" target="_blank" rel="noopener">fill out the Player Inquiry Form</a> and we’ll let you know if one opens.';
       else msg+=' We don’t have a team at this age group for 2027. <a href="mailto:Info@SharksNationBaseball.com">Contact us</a> about other options.';
     }
