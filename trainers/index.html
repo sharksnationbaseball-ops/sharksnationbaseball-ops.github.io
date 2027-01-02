@@ -173,6 +173,20 @@ table.ages td.empty{color:var(--line)}
 .ph-ph span{font:900 4rem/1 var(--display);color:var(--lime);letter-spacing:.04em}
 .ph-ph small{color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
 @media (max-width:640px){.ph-ph{min-height:200px;border-right:0}}
+.trainer details.more{margin:-.4rem 0 1.2rem}
+.trainer details.more summary{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;font-weight:700;color:var(--lime);list-style:none;padding:.35rem 0}
+.trainer details.more summary::-webkit-details-marker{display:none}
+.trainer details.more summary::after{content:"+";font-size:1.2rem;line-height:1}
+.trainer details.more[open] summary::after{content:"–"}
+.trainer details.more summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.trainer .more-body{border-left:3px solid var(--lime);padding:.2rem 0 .2rem 1rem;margin-top:.6rem;color:var(--muted)}
+.trainer .more-body p{margin:0 0 .8rem}
+.trainer .more-body h4{font:800 .85rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:1.2rem 0 .5rem}
+.trainer .more-body ul{margin:0 0 .9rem;padding-left:1.1rem}
+.trainer .more-body li{margin-bottom:.3rem}
+.trainer .more-body b{color:var(--ink)}
+.trainer .more-body .motto{font-weight:700;font-style:italic;color:var(--ink)}
+@media (min-width:641px){.trainer:has(details.more[open]) img{height:auto;min-height:0;aspect-ratio:4/5;align-self:start;position:sticky;top:90px}}
 </style>
 </head>
 <body>
@@ -255,16 +269,47 @@ table.ages td.empty{color:var(--line)}
       <p class="lead">Trusted trainers outside the Sharks organization that our coaches and families recommend.</p>
       <ul class="tr-grid">
         <li class="trainer">
-          <img src="/trainers/jamal-hughes-v2.webp" alt="Trainer Jamal Hughes of Brickwall Catching" width="640" height="800" loading="lazy">
+          <img src="/trainers/brickwall-catching.webp" alt="Brickwall Catching logo" style="object-fit:contain;background:#070708" width="640" height="800" loading="lazy">
           <div class="tb">
-            <span class="tag">Catching · Brickwall Catching</span>
+            <span class="tag">Catching · Coach &amp; Founder, Brickwall Catching</span>
             <h3>Jamal Hughes</h3>
-            <ul class="cred"><li>10 years training catchers</li><li>College &amp; independent pro ball</li><li>100+ athletes trained</li></ul>
-            <p class="spec">Owner and head trainer of <b>Brickwall Catching</b>, Jamal has 10 years of experience training some of the top catchers in the state. A Hazelwood Central alum, he played at Harris-Stowe, Frank Phillips College, and SEMO, then with the Somerton Caneros of the independent Desert League.</p>
+            <ul class="cred"><li>10+ years coaching</li><li>350+ athletes trained</li><li>7 college athletes developed</li><li>Baseball &amp; softball</li></ul>
+            <p class="spec">Jamal is the founder and lead catching instructor of <b>Brickwall Catching</b>, with more than 10 years of coaching and player development experience. He builds complete catchers, physically and mentally, with a focus on <b>receiving, blocking, throwing mechanics, exchange times, footwork, and mobility</b>. He played at every level, from high school through college and independent pro ball, and has logged over 1,500 hours of instruction with baseball and softball athletes.</p>
+            <details class="more">
+              <summary>More about Jamal</summary>
+              <div class="more-body">
+                <p>With over 10 years of coaching and player development experience, I am the founder and lead catching instructor of Brickwall Catching. My passion is developing the next generation of baseball and softball athletes through detailed instruction, individualized training, and a commitment to excellence.</p>
+                <p>My coaching philosophy is built around developing complete catchers, both physically and mentally. I specialize in receiving, blocking, throwing mechanics, exchange times, footwork, mobility, and overall defensive development. I believe every athlete has a unique development path, and my approach emphasizes building strong fundamentals while preparing athletes to compete at the highest level possible.</p>
+                <h4>Playing experience</h4>
+                <p>My coaching approach is shaped by my own playing journey and experiences competing at multiple levels of baseball.</p>
+                <ul>
+                  <li><b>High school:</b> Two-time All-Conference selection</li>
+                  <li><b>College baseball, NAIA:</b> Harris-Stowe State University (1 year)</li>
+                  <li><b>College baseball, JUCO:</b> Frank Phillips College (1 year)</li>
+                  <li><b>Club baseball:</b> SEMO (2 years)</li>
+                  <li><b>Professional baseball:</b> Desert League of Professional Baseball, independent professional baseball (1 year)</li>
+                </ul>
+                <p>Having experienced high school, collegiate, club, and professional baseball, I bring firsthand knowledge of the expectations, preparation, discipline, and dedication required to advance through the game.</p>
+                <h4>Coaching &amp; development</h4>
+                <p>Over the past decade, I have dedicated myself to helping athletes maximize their potential. My instruction focuses on more than just mechanics. I emphasize confidence, accountability, consistency, leadership, and understanding the game.</p>
+                <p>I take pride in adapting my instruction to each athlete’s age, experience, and individual abilities while incorporating both traditional and modern catching techniques.</p>
+                <h4>Brickwall Catching by the numbers</h4>
+                <ul class="nums">
+                  <li><b>10+</b> years of coaching and training experience</li>
+                  <li><b>1,500+</b> hours of instruction</li>
+                  <li><b>350+</b> athletes trained</li>
+                  <li><b>7</b> collegiate athletes developed from longtime training relationships who have advanced to the next level</li>
+                </ul>
+                <p>Watching athletes grow, accomplish their goals, and earn opportunities to continue playing at the collegiate level is one of the most rewarding aspects of what I do.</p>
+                <p>My mission is simple: develop better catchers, build confident competitors, and positively impact the lives of the athletes I work with.</p>
+                <p class="motto">Built Behind the Plate. Prepared for the Next Level.</p>
+              </div>
+            </details>
             <div class="contact">
               <a class="btn btn-primary" href="https://brickwallcatching.com/bio" target="_blank" rel="noopener">Visit website</a>
               <a class="btn btn-outline" href="tel:+13143682190">Call</a>
               <a class="btn btn-outline" href="https://www.facebook.com/share/1G8rJMmuLj/" target="_blank" rel="noopener">Facebook</a>
+              <a class="btn btn-outline" href="https://www.instagram.com/brickwall.catching/" target="_blank" rel="noopener">Instagram</a>
               <a class="phone" href="tel:+13143682190">(314) 368-2190</a>
             </div>
           </div>
