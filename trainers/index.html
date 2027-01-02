@@ -187,6 +187,15 @@ table.ages td.empty{color:var(--line)}
 .trainer .more-body b{color:var(--ink)}
 .trainer .more-body .motto{font-weight:700;font-style:italic;color:var(--ink)}
 @media (min-width:641px){.trainer:has(details.more[open]) img{height:auto;min-height:0;aspect-ratio:4/5;align-self:start;position:sticky;top:90px}}
+.tr-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.2rem 0 1rem}
+.tr-photos a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.tr-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;min-height:0;transition:transform .2s}
+.tr-photos a:hover img{transform:scale(1.04)}
+@media (max-width:640px){.tr-photos{grid-template-columns:repeat(2,1fr)}}
+dialog.tr-lb{border:0;padding:0;background:transparent;max-width:92vw;max-height:90vh}
+dialog.tr-lb::backdrop{background:rgba(0,0,0,.85)}
+dialog.tr-lb img{display:block;max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:6px}
+dialog.tr-lb button{display:block;margin:.6rem auto 0;background:var(--lime);color:var(--navy);border:0;border-radius:999px;font-weight:700;padding:.45rem 1.1rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -303,6 +312,8 @@ table.ages td.empty{color:var(--line)}
                 <p>Watching athletes grow, accomplish their goals, and earn opportunities to continue playing at the collegiate level is one of the most rewarding aspects of what I do.</p>
                 <p>My mission is simple: develop better catchers, build confident competitors, and positively impact the lives of the athletes I work with.</p>
                 <p class="motto">Built Behind the Plate. Prepared for the Next Level.</p>
+                <h4>Photos</h4>
+                <div class="tr-photos"><a href="/trainers/jamal/photo-1.webp" data-lb><img src="/trainers/jamal/photo-1-sm.webp" alt="Jamal Hughes catching in a college game" width="480" height="360" loading="lazy"></a><a href="/trainers/jamal/photo-2.webp" data-lb><img src="/trainers/jamal/photo-2-sm.webp" alt="Jamal Hughes with a group of softball catchers at a Brickwall Catching clinic" width="480" height="360" loading="lazy"></a><a href="/trainers/jamal/photo-3.webp" data-lb><img src="/trainers/jamal/photo-3-sm.webp" alt="Jamal Hughes with young catchers at a Brickwall Catching session" width="480" height="360" loading="lazy"></a><a href="/trainers/jamal/photo-4.webp" data-lb><img src="/trainers/jamal/photo-4-sm.webp" alt="Jamal Hughes rounding third base in a college game" width="480" height="360" loading="lazy"></a><a href="/trainers/jamal/photo-5.webp" data-lb><img src="/trainers/jamal/photo-5-sm.webp" alt="Brickwall Catching athletes at an indoor training event" width="480" height="360" loading="lazy"></a><a href="/trainers/jamal/photo-6.webp" data-lb><img src="/trainers/jamal/photo-6-sm.webp" alt="Jamal Hughes with a group of catchers in full gear" width="480" height="360" loading="lazy"></a></div>
               </div>
             </details>
             <div class="contact">
@@ -385,6 +396,12 @@ table.ages td.empty{color:var(--line)}
     <span><a href="tel:+13143028109">(314) 302-8109</a> · <a href="mailto:Info@SharksNationBaseball.com">Info@SharksNationBaseball.com</a></span>
   </div>
 </footer>
+<dialog class="tr-lb" id="trlb"><img alt=""><button type="button">Close</button></dialog>
+<script>
+(function(){const d=document.getElementById('trlb');if(!d||!d.showModal)return;const im=d.querySelector('img');
+document.querySelectorAll('a[data-lb]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.href;im.alt=a.querySelector('img').alt;d.showModal();}));
+d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});})();
+</script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   const t=document.querySelector('.menu-toggle'),m=document.getElementById('menu');
